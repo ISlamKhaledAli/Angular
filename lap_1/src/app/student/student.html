@@ -1,0 +1,46 @@
+<div class="page-container">
+    <div class="header-section">
+        <h1 class="page-title">Students Registry</h1>
+        <p class="page-subtitle">Manage and view all registered student profiles</p>
+    </div>
+
+    <div class="student-grid">
+        @for (student of students; track student.id) {
+        <mat-card class="student-card">
+            <div class="image-container">
+                <div class="image-overlay"></div>
+                <img [src]="student.photoUrl" class="card-img" alt="student">
+                <div class="status-badge">
+                    <mat-icon>verified</mat-icon>
+                    <span>Verified</span>
+                </div>
+            </div>
+
+            <div class="card-content">
+                <div class="name-section">
+                    <h3 class="student-name">{{ student.name }}</h3>
+                    <span class="id-tag">#STD-0{{ student.id }}</span>
+                </div>
+
+                <div class="student-info">
+                    <div class="info-item">
+                        <mat-icon class="info-icon">schedule</mat-icon>
+                        <span>Age: {{ student.age }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <mat-divider style="opacity: 0.1;"></mat-divider>
+
+            <div class="card-actions">
+                <button mat-flat-button color="primary" class="action-btn">
+                    View Details
+                </button>
+                <button mat-icon-button class="more-btn">
+                    <mat-icon>more_vert</mat-icon>
+                </button>
+            </div>
+        </mat-card>
+        }
+    </div>
+</div>

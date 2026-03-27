@@ -1,0 +1,61 @@
+<div class="courses-container">
+  <div class="filter-section">
+    <mat-form-field appearance="outline" class="category-filter">
+      <mat-label>Filter by Category</mat-label>
+      <mat-select [(ngModel)]="selectedCategory">
+        <mat-option value="All">All Categories</mat-option>
+        <mat-option value="Programming">Programming</mat-option>
+        <mat-option value="Design">Design</mat-option>
+        <mat-option value="Marketing">Marketing</mat-option>
+        <mat-option value="Business">Business</mat-option>
+      </mat-select>
+      <mat-icon matPrefix>filter_list</mat-icon>
+    </mat-form-field>
+  </div>
+
+  <div class="courses-grid">
+    @for (course of filteredCourses; track course.id) {
+    <mat-card class="course-card" [class.no-seats]="course.seats === 0">
+      <div class="card-image-wrapper">
+        <img [src]="course.image" class="course-image" alt="{{ course.title }}">
+        <div class="price-badge">{{ course.price | currency }}</div>
+      </div>
+
+      <mat-card-header>
+        <mat-card-title>{{ course.title }}</mat-card-title>
+        <mat-card-subtitle>By {{ course.instructor }}</mat-card-subtitle>
+      </mat-card-header>
+
+      <mat-card-content>
+        <div class="course-status">
+          <mat-chip-set>
+            @if (course.seats === 0) {
+            <mat-chip class="status-chip full">
+              <mat-icon matChipAvatar>error_outline</mat-icon>
+              Full
+            </mat-chip>
+            } @else if (course.seats <= 2) {
+            <mat-chip class="status-chip warning">
+              <mat-icon matChipAvatar>warning_amber</mat-icon>
+              Almost Full
+            </mat-chip>
+            } @else {
+            <mat-chip class="status-chip available">
+              <mat-icon matChipAvatar>check_circle_outline</mat-icon>
+              {{ course.seats }} Seats Left
+            </mat-chip>
+            }
+          </mat-chip-set>
+        </div>
+      </mat-card-content>
+
+      <mat-card-actions align="end">
+        <button mat-flat-button color="primary" (click)="register(course)" [disabled]="course.seats === 0" class="register-btn">
+          <mat-icon>how_to_reg</mat-icon>
+          Register Now
+        </button>
+      </mat-card-actions>
+    </mat-card>
+    }
+  </div>
+</div>
