@@ -9,6 +9,8 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatChipsModule } from '@angular/material/chips';
 import { Category } from '../../Models/category.model';
 import { Course } from '../../Models/course.model';
+import { DisableAfterClickDirective } from '../../Directive/disable-after-click';
+import { DiscountPipe } from '../../Pipe/discount-pipe';
 
 @Component({
   selector: 'app-courses',
@@ -20,7 +22,9 @@ import { Course } from '../../Models/course.model';
     MatSelectModule,
     MatFormFieldModule,
     MatIconModule,
-    MatChipsModule
+    MatChipsModule,
+    DisableAfterClickDirective,
+    DiscountPipe
   ],
   templateUrl: './courses.html',
   styleUrls: ['./courses.css']
