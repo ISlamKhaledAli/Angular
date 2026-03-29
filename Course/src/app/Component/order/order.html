@@ -1,0 +1,26 @@
+<div class="courses-container">
+  <div class="header-section">
+    <div class="total-price-section">
+      @if (totalPrice > 0) {
+      <h2 class="total-price-badge">
+        <mat-icon>shopping_cart</mat-icon>
+        Total Registered: {{ totalPrice | currency }}
+      </h2>
+      }
+    </div>
+
+    <div class="filter-section">
+      <mat-form-field appearance="outline" class="category-filter">
+        <mat-label>Filter by Category</mat-label>
+        <mat-select [(ngModel)]="selectedCategoryId">
+          @for (cat of categories; track cat.id) {
+          <mat-option [value]="cat.id">{{ cat.name }}</mat-option>
+          }
+        </mat-select>
+        <mat-icon matSuffix>filter_list</mat-icon>
+      </mat-form-field>
+    </div>
+  </div>
+
+  <app-courses [courses]="filteredCourses" (totalChanged)="onTotalChanged($event)"></app-courses>
+</div>

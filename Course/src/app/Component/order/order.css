@@ -1,0 +1,52 @@
+.courses-container {
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.header-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  gap: 1rem;
+}
+
+.filter-section {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.category-filter {
+  width: 100%;
+  min-width: 250px;
+}
+
+.total-price-section {
+  flex-grow: 1;
+}
+
+.total-price-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #3f51b5;
+  font-weight: 700;
+  margin: 0;
+  background: rgba(63, 81, 181, 0.1);
+  padding: 0.75rem 1.25rem;
+  border-radius: 12px;
+  border: 1px solid rgba(63, 81, 181, 0.2);
+  width: fit-content;
+}
+
+@media (max-width: 600px) {
+  .header-section {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filter-section {
+    justify-content: flex-start;
+  }
+}

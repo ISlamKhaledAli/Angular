@@ -1,11 +1,12 @@
 import { Component, signal } from '@angular/core';
-import { CoursesComponent } from './Component/courses/courses';
+import { OrderComponent } from './Component/order/order';
 import { FormsModule } from '@angular/forms';
 
 
 @Component({
   selector: 'app-root',
-  imports: [CoursesComponent, FormsModule],
+  standalone: true,
+  imports: [OrderComponent, FormsModule],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })

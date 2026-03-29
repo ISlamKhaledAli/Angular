@@ -1,18 +1,6 @@
 <div class="courses-container">
-  <div class="filter-section">
-    <mat-form-field appearance="outline" class="category-filter">
-      <mat-label>Filter by Category</mat-label>
-      <mat-select [(ngModel)]="selectedCategoryId">
-        @for (cat of categories; track cat.id) {
-        <mat-option [value]="cat.id">{{ cat.name }}</mat-option>
-        }
-      </mat-select>
-      <mat-icon matSuffix>filter_list</mat-icon>
-    </mat-form-field>
-  </div>
-
   <div class="courses-grid">
-    @for (course of filteredCourses; track course.id) {
+    @for (course of courses; track course.id) {
     <mat-card class="course-card" [class.no-seats]="course.seats === 0">
       <div class="card-image-wrapper">
         <img [src]="course.image" class="course-image" alt="{{ course.title }}">
