@@ -1,0 +1,30 @@
+<header class="navbar-header">
+  <mat-toolbar class="navbar-toolbar">
+    <div class="navbar-container">
+      <div class="brand-section" routerLink="/home">
+        <span class="brand-name">Course</span>
+      </div>
+
+      <span class="spacer"></span>
+
+      <nav class="nav-links">
+        <a mat-button routerLink="/home" routerLinkActive="active-link" [routerLinkActiveOptions]="{exact: true}">
+          <span class="link-text">Home</span>
+          <div class="link-indicator"></div>
+        </a>
+        <a mat-button routerLink="/courses" routerLinkActive="active-link">
+          <span class="link-text">Courses</span>
+          <div class="link-indicator"></div>
+        </a>
+        <a mat-button routerLink="/about-us" routerLinkActive="active-link">
+          <span class="link-text">About</span>
+          <div class="link-indicator"></div>
+        </a>
+        <a mat-button routerLink="/contact-us" routerLinkActive="active-link">
+          <span class="link-text">Contact</span>
+          <div class="link-indicator"></div>
+        </a>
+      </nav>
+    </div>
+  </mat-toolbar>
+</header>

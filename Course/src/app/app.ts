@@ -1,15 +1,21 @@
 import { Component, signal } from '@angular/core';
-import { OrderComponent } from './Component/order/order';
-import { FormsModule } from '@angular/forms';
-
+import { RouterModule } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { NavbarComponent } from './Component/navbar/navbar';
+import { FooterComponent } from './Component/footer/footer';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [OrderComponent, FormsModule],
+  imports: [
+    RouterModule,
+    CommonModule,
+    NavbarComponent,
+    FooterComponent
+  ],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
 export class App {
-  protected readonly title = signal('Course');
+  protected readonly title = signal('CourseHub');
 }
