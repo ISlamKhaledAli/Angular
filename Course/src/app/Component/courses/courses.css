@@ -155,8 +155,12 @@ mat-card-actions {
   font-weight: 600 !important;
   text-transform: uppercase;
   letter-spacing: 0.025em;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
 }
 
 .register-btn mat-icon {
-  margin-right: 8px;
+  text-transform: none;
 }
