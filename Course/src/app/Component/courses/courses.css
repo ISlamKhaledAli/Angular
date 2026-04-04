@@ -143,14 +143,17 @@ mat-card-content {
   color: #166534 !important;
 }
 
-mat-card-actions {
-  padding: 1rem !important;
+.card-actions {
+  padding: 1.5rem 1rem !important;
+  display: flex !important;
+  flex-direction: column;
+  gap: 12px;
 }
 
-.register-btn {
-  width: 100%;
-  border-radius: 8px !important;
-  padding: 0.75rem !important;
+.card-btn {
+  width: 100% !important;
+  border-radius: 12px !important;
+  padding: 1rem !important;
   height: auto !important;
   font-weight: 600 !important;
   text-transform: uppercase;
@@ -158,9 +161,27 @@ mat-card-actions {
   display: flex !important;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 10px;
+  transition: all 0.2s ease !important;
 }
 
-.register-btn mat-icon {
-  text-transform: none;
+.card-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.details-btn {
+  background: white !important;
+  color: #3f51b5 !important;
+  border: 2px solid #e0e7ff !important;
+}
+
+.details-btn:hover {
+  background: #f8fafc !important;
+  border-color: #3f51b5 !important;
+}
+
+.register-btn {
+  background: #3f51b5 !important;
+  color: white !important;
 }

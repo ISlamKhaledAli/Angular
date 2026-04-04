@@ -7,8 +7,9 @@ import { MatIconModule } from '@angular/material/icon';
 import { Category } from '../../Models/category.model';
 import { Course } from '../../Models/course.model';
 import { CoursesComponent } from '../courses/courses';
-import { CoursesService } from '../../Services/courses.service';
-import { CategoriesService } from '../../Services/categories.service';
+import { CourseService } from '../../Services/course.service';
+import { CategoryService } from '../../Services/category.service';
+import { BehaviorSubject, combineLatest, Observable, of, switchMap } from 'rxjs';
 
 @Component({
   selector: 'app-order',
@@ -25,21 +26,34 @@ import { CategoriesService } from '../../Services/categories.service';
   styleUrls: ['./order.css']
 })
 export class OrderComponent implements OnInit {
-  selectedCategoryId: number = 0;
+  selectedCategoryId$ = new BehaviorSubject<number>(0);
   totalPrice: number = 0;
   categories: Category[] = [];
+  filteredCourses$: Observable<Course[]>;
 
   constructor(
-    private coursesService: CoursesService,
-    private categoriesService: CategoriesService
-  ) {}
-
-  ngOnInit(): void {
-    this.categories = this.categoriesService.getAllCategories();
+    private courseService: CourseService,
+    private categoryService: CategoryService
+  ) {
+    this.filteredCourses$ = this.selectedCategoryId$.pipe(
+      switchMap(id => {
+        if (id === 0) {
+          return this.courseService.getAllCourses();
+        } else {
+          return this.courseService.getCoursesByCategoryID(id);
+        }
+      })
+    );
   }
 
-  get filteredCourses(): Course[] {
-    return this.coursesService.getCoursesByCatID(this.selectedCategoryId);
+  ngOnInit(): void {
+    this.categoryService.getAllCategories().subscribe((cats) => {
+      this.categories = [{ id: 0, name: 'All' }, ...cats];
+    });
+  }
+
+  onCategoryChange(id: number) {
+    this.selectedCategoryId$.next(id);
   }
 
   onTotalChanged(newTotal: number) {

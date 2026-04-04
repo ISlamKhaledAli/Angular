@@ -1,0 +1,70 @@
+<div class="details-container">
+  @if (course$ | async; as course) {
+  <mat-card class="details-card">
+    <div class="image-section">
+      <img [src]="course.image" [alt]="course.title" class="course-image">
+      <div class="overlay-info">
+        <h1>{{ course.title }}</h1>
+        <p class="instructor">Instructor: <span>{{ course.instructor }}</span></p>
+      </div>
+    </div>
+
+    <mat-card-content class="content-section">
+      <div class="stats-row">
+        <div class="stat">
+          <label>Price</label>
+          <div class="value highlight">{{ course.price | currency }}</div>
+        </div>
+        <div class="stat">
+          <label>Availability</label>
+          <div class="value">
+            <mat-chip-set>
+              @if (course.seats === 0) {
+              <mat-chip class="status-chip full">
+                <mat-icon matChipAvatar>error_outline</mat-icon>
+                Full
+              </mat-chip>
+              } @else if (course.seats <= 2) { <mat-chip class="status-chip warning">
+                <mat-icon matChipAvatar>warning_amber</mat-icon>
+                Almost Full
+                </mat-chip>
+                } @else {
+                <mat-chip class="status-chip available">
+                  <mat-icon matChipAvatar>check_circle_outline</mat-icon>
+                  {{ course.seats }} Seats Left
+                </mat-chip>
+                }
+            </mat-chip-set>
+          </div>
+        </div>
+      </div>
+
+      <div class="description-section">
+        <h3>Course Description</h3>
+        <p>
+          This is a comprehensive course on {{ course.title }}. Learn from {{ course.instructor }}
+          and master the essential skills required in today's market.
+        </p>
+      </div>
+    </mat-card-content>
+
+    <mat-card-actions align="end">
+      <button mat-stroked-button routerLink="/courses" color="accent">
+        <mat-icon>arrow_back</mat-icon>
+        Back to Courses
+      </button>
+      <button mat-flat-button color="primary" (click)="register(course)" [disabled]="course.seats === 0"
+        appDisableAfterClick>
+        <mat-icon>shopping_cart</mat-icon>
+        Enroll Now
+      </button>
+    </mat-card-actions>
+  </mat-card>
+  } @else {
+  <div class="loading-section">
+    <mat-icon class="loading-icon spin">sync</mat-icon>
+    <h2>Loading Course Details...</h2>
+    <p>Please wait while we fetch the information from our servers.</p>
+  </div>
+  }
+</div>

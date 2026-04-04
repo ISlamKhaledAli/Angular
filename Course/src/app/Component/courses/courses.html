@@ -37,9 +37,13 @@
         </div>
       </mat-card-content>
 
-      <mat-card-actions align="end">
+      <mat-card-actions class="card-actions">
+        <button mat-flat-button color="accent" [routerLink]="['/course', course.id]" class="card-btn details-btn">
+          <mat-icon>visibility</mat-icon>
+          Details
+        </button>
         <button mat-flat-button color="primary" (click)="register(course)" [disabled]="course.seats === 0"
-          appDisableAfterClick class="register-btn">
+          appDisableAfterClick class="card-btn register-btn">
           <mat-icon>person_add</mat-icon>
           Register Now
         </button>

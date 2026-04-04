@@ -12,7 +12,7 @@
     <div class="filter-section">
       <mat-form-field appearance="outline" class="category-filter">
         <mat-label>Filter by Category</mat-label>
-        <mat-select [(ngModel)]="selectedCategoryId">
+        <mat-select [value]="selectedCategoryId$ | async" (selectionChange)="onCategoryChange($event.value)">
           @for (cat of categories; track cat.id) {
           <mat-option [value]="cat.id">{{ cat.name }}</mat-option>
           }
@@ -22,5 +22,5 @@
     </div>
   </div>
 
-  <app-courses [courses]="filteredCourses" (totalChanged)="onTotalChanged($event)"></app-courses>
+  <app-courses [courses]="(filteredCourses$ | async) || []" (totalChanged)="onTotalChanged($event)"></app-courses>
 </div>
